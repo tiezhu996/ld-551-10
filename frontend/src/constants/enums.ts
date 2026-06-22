@@ -40,3 +40,15 @@ export const courseStatusLabel: Record<CourseStatus, string> = {
   [CourseStatus.PUBLISHED]: '已上架',
   [CourseStatus.ARCHIVED]: '已归档'
 }
+
+export enum AuditAction {
+  CREATE = 'CREATE',
+  UPDATE = 'UPDATE',
+  DELETE = 'DELETE'
+}
+
+export const auditActionLabel: Record<AuditAction, string> = {
+  [AuditAction.CREATE]: '创建',
+  [AuditAction.UPDATE]: '更新',
+  [AuditAction.DELETE]: '删除'
+}

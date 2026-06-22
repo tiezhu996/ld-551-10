@@ -1,4 +1,4 @@
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.models.audit_log import AuditLog
 
@@ -27,3 +27,18 @@ class AuditService:
                 ip_address=ip_address,
             )
         )
+
+    @staticmethod
+    def list_logs(
+        db: Session,
+        *,
+        action: str | None = None,
+        page: int = 1,
+        size: int = 20,
+    ) -> tuple[int, list[AuditLog]]:
+        query = db.query(AuditLog).options(joinedload(AuditLog.user))
+        if action:
+            query = query.filter(AuditLog.action == action)
+        query = query.order_by(AuditLog.created_at.desc())
+        total = query.count()
+        return total, query.offset((page - 1) * size).limit(size).all()

@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS orders (
 
 CREATE TABLE IF NOT EXISTS audit_logs (
   id SERIAL PRIMARY KEY,
-  user_id INTEGER,
+  user_id INTEGER REFERENCES users(id),
   action VARCHAR(30) NOT NULL,
   entity VARCHAR(80) NOT NULL,
   entity_id VARCHAR(80),
